@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y3K Introduction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&family=IBM+Plex+Sans:wght@100;200;300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --y3k-black: #000000;
+            --y3k-white: #FFFFFF;
+            --y3k-yellow: #F5F500;
+            --y3k-gray-100: #111111;
+            --y3k-gray-200: #1a1a1a;
+            --y3k-gray-300: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--y3k-black);
+            color: var(--y3k-white);
+            line-height: 1.6;
+            font-weight: 200;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        h1 {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 72px;
+            font-weight: 200;
+            line-height: 0.9;
+            letter-spacing: -0.03em;
+            margin-bottom: 80px;
+        }
+
+        h2 {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 48px;
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: -0.02em;
+            margin-bottom: 48px;
+        }
+
+        h3 {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 24px;
+        }
+
+        .text-yellow { color: var(--y3k-yellow); }
+
+        .intro {
+            font-size: 24px;
+            font-weight: 200;
+            margin-bottom: 80px;
+            opacity: 0.8;
+            max-width: 800px;
+        }
+
+        .hero-section {
+            margin-bottom: 120px;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .hero-section h1 {
+            font-size: 96px;
+            margin-bottom: 40px;
+        }
+
+        .hero-section .tagline {
+            font-size: 32px;
+            font-weight: 200;
+            opacity: 0.9;
+        }
+
+        .section {
+            margin-bottom: 120px;
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .capability-card {
+            background: var(--y3k-gray-100);
+            border-radius: 24px;
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .capability-card:hover {
+            background: var(--y3k-gray-200);
+        }
+
+        .capability-card h3 {
+            color: var(--y3k-yellow);
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+
+        .capability-card p {
+            font-size: 18px;
+            line-height: 1.7;
+            opacity: 0.85;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+            margin-top: 48px;
+            padding: 60px 0;
+            border-top: 1px solid var(--y3k-gray-300);
+            border-bottom: 1px solid var(--y3k-gray-300);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 64px;
+            font-weight: 300;
+            color: var(--y3k-yellow);
+            margin-bottom: 16px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 20px;
+            opacity: 0.8;
+        }
+
+        .features-list {
+            margin-top: 48px;
+        }
+
+        .feature-item {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 32px;
+            font-size: 20px;
+        }
+
+        .feature-item:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--y3k-yellow);
+            font-size: 24px;
+        }
+
+        .feature-item strong {
+            color: var(--y3k-yellow);
+            font-weight: 400;
+        }
+
+        .highlight-box {
+            background: var(--y3k-yellow);
+            color: var(--y3k-black);
+            padding: 60px;
+            border-radius: 32px;
+            margin: 80px 0;
+            text-align: center;
+        }
+
+        .highlight-box h2 {
+            color: var(--y3k-black);
+            margin-bottom: 24px;
+        }
+
+        .highlight-box p {
+            font-size: 24px;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 968px) {
+            h1 { font-size: 48px; }
+            h2 { font-size: 36px; }
+            .hero-section h1 { font-size: 64px; }
+            .capabilities-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; gap: 32px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <h1><span class="text-yellow">Y3K</span></h1>
+            <p class="tagline">
+                The Future of Content Creation
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>What We <span class="text-yellow">Do</span></h2>
+            <p class="intro">
+                Y3K is pioneering AI-powered content production, combining cutting-edge technology with creative excellence to deliver Hollywood-grade content at unprecedented speed and scale.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Our <span class="text-yellow">Capabilities</span></h2>
+
+            <div class="capabilities-grid">
+                <div class="capability-card">
+                    <h3>AI Cinema</h3>
+                    <p>
+                        Full-length films and premium video content generated using advanced AI technology, delivering cinematic quality without traditional production constraints.
+                    </p>
+                </div>
+
+                <div class="capability-card">
+                    <h3>Brand Content</h3>
+                    <p>
+                        Compelling narratives for brands, from social media campaigns to commercial productions, optimized for every platform and audience.
+                    </p>
+                </div>
+
+                <div class="capability-card">
+                    <h3>Rapid Production</h3>
+                    <p>
+                        Complete campaigns delivered in weeks, not months. Our AI-powered pipeline accelerates every stage from concept to final delivery.
+                    </p>
+                </div>
+
+                <div class="capability-card">
+                    <h3>Creative Strategy</h3>
+                    <p>
+                        Data-driven creative direction that aligns with your brand objectives and resonates with your target audience.
+                    </p>
+                </div>
+
+                <div class="capability-card">
+                    <h3>Multi-Format Delivery</h3>
+                    <p>
+                        Content optimized for every platform: social, web, display, OOH, and beyond. One production, infinite variations.
+                    </p>
+                </div>
+
+                <div class="capability-card">
+                    <h3>End-to-End Service</h3>
+                    <p>
+                        From initial concept through final delivery, we handle every aspect of production with precision and creative excellence.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h2>The Y3K Difference</h2>
+            <p>
+                We're not just using AI as a tool—we're reimagining what's possible in content creation. By combining creative expertise with cutting-edge technology, we deliver quality that rivals traditional production at a fraction of the time and cost.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Why <span class="text-yellow">Y3K</span></h2>
+
+            <div class="features-list">
+                <div class="feature-item">
+                    <strong>Speed Without Compromise</strong> — 6-week turnaround from concept to delivery, maintaining cinematic quality throughout
+                </div>
+                <div class="feature-item">
+                    <strong>Scalability</strong> — Produce multiple variations and formats simultaneously, maximizing your content ROI
+                </div>
+                <div class="feature-item">
+                    <strong>Innovation-First</strong> — Leading the industry in AI-powered production techniques and creative workflows
+                </div>
+                <div class="feature-item">
+                    <strong>Creative Excellence</strong> — Technology amplifies creativity; our team ensures every frame serves your vision
+                </div>
+                <div class="feature-item">
+                    <strong>Full Transparency</strong> — Clear processes, regular sign-offs, and collaborative decision-making at every stage
+                </div>
+                <div class="feature-item">
+                    <strong>Future-Proof</strong> — Stay ahead of the curve with production methods designed for tomorrow's media landscape
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Weeks from Concept to Delivery</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">10x</div>
+                <div class="stat-label">Faster than Traditional Production</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Format Variations Possible</div>
+            </div>
+        </div>
+
+        <div class="section" style="text-align: center; margin-top: 120px;">
+            <h2>Ready to Create the <span class="text-yellow">Future?</span></h2>
+            <p class="intro" style="margin: 40px auto;">
+                Let's discuss how Y3K can transform your content strategy.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
